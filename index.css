@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { min-height: 100%; }
+body {
+  @apply bg-ink text-white antialiased;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  background-image:
+    radial-gradient(60% 40% at 0% 0%, rgba(255,61,110,.14), transparent 70%),
+    radial-gradient(60% 40% at 100% 100%, rgba(45,212,255,.14), transparent 70%);
+  background-attachment: fixed;
+}
+button { font: inherit; }
+.font-display { letter-spacing: -0.04em; }
+.safe-b { padding-bottom: max(env(safe-area-inset-bottom), 0.75rem); }
+
+@keyframes slideIn { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes burst {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) scale(.2); opacity: 0; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.anim-slide { animation: slideIn .35s cubic-bezier(.2,.8,.2,1) both; }
+.anim-float { animation: floaty 3.6s ease-in-out infinite; }
+.anim-pop { animation: pop .45s ease-out; }
+.anim-rise { animation: rise .4s ease-out both; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
